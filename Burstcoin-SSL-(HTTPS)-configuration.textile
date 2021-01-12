@@ -30,7 +30,7 @@ Enter keystore password:
 If the password is correct then the CSR is created. If the password is incorrect then a password error is displayed. 
 You will need the text from this CSR when requesting a certificate.
 
-# Enable SSL for the API server (also need to set API.SSL_keyStorePath and API.SSL_keyStorePassword).
+==# Enable SSL for the API server (also need to set API.SSL_keyStorePath and API.SSL_keyStorePassword).
 API.SSL = on
 
 \# Enforce requests that require POST to only be accepted when submitted as POST.
