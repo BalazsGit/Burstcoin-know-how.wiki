@@ -39,3 +39,58 @@ API.ServerEnforcePOST = yes
 <notextile>#</notextile> keystore file and password, required if uiSSL or apiSSL are enabled.
 API.SSL_keyStorePath     = keystore
 API.SSL_keyStorePassword = password
+
+
+**Manage trusted root certificates on a local computer**
+
+You must be a member of the Administrators group to perform this procedure.
+
+
+Click Start, click Start Search, type mmc, and then press ENTER.
+
+On the File menu, click Add / Remove Snap-in.
+
+Under Available Snap-ins, click Local Group Policy Object Editor, click Add, select the computer whose Group Policy object you want to edit, and then click Finish.
+
+If there are no more plug-ins to add, click OK.
+
+In the console tree, navigate to Local Computer Policy, Computer Configuration, Windows Settings, Security Settings, and then click Public Key Policies.
+
+Then double-click Certificate Path Validation Options and switch to the Repositories tab.
+
+Select the Specify the following policy settings check box.
+
+In the Per User Certificate Stores area, clear the Allow users to use top-level CAs that are trusted by the user to verify certificates and to allow users to set Peer Trust certificates to be trusted.
+
+Under Root Certificate Repositories, select the trusted top-level CAs that client computers can use, and then click OK to apply the new settings.
+
+
+**Manage trusted root certificates in a domain**
+
+Minimum group membership required to perform this procedure: Domain administrators.
+
+
+Open Server Manager, and in the Services Summary section, click Add Service. Select the Manage Group Policy check box, click Next, and then click Install.
+
+If the Installation Results page shows that the Group Policy Management Console (GPMC) has been successfully installed, click Close.
+
+Click Start, point to Administrative Tools, and then click Manage Group Policy.
+
+In the console tree, double-click Group Policy Objects in the forest and domain that contains the Default Domain Policy GPO that you want to edit.
+
+Right-click the Default Domain Policy GPO, and then click Edit.
+
+In the Group Policy Management Console, navigate to Computer Configuration, point to Windows Settings, point to Security Settings, and then click Public Key Policies.
+
+Then double-click Certificate Path Validation Options and switch to the Repositories tab.
+
+Select the Specify the following policy settings check box.
+
+In the Per User Certificate Repositories area, clear the Allow users to trust top-level CAs to verify certificates and the Allow users to set Peer Trust certificates to trust check boxes in the Per User Certificate Repositores check boxes.
+
+Under Root Certificate Repositories, select the trusted top-level CAs that client computers can use, and then click OK to apply the new settings.
+
+**Add certificates to the Trusted Top-Level CA store on a local computer**
+
+At least Administrators group membership is required to perform this procedure.
+
